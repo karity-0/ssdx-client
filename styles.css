@@ -213,6 +213,26 @@ input[type="text"]::placeholder { color: var(--muted); opacity: 0.45; }
 .gem-best-amt   { font-family: var(--mono); font-size: 17px; font-weight: 700; color: #fff; margin-top: 2px; }
 .gem-best-arrow { font-family: var(--mono); font-size: 18px; color: var(--accent2); }
 
+.speed-cheat {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid rgba(74,222,128,0.45);
+  border-radius: 10px;
+  padding: 0.9rem 1.2rem;
+  cursor: pointer;
+  transition: all 0.18s;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+}
+.speed-cheat:hover:not(:disabled) { background: rgba(74,222,128,0.08); transform: translateY(-1px); }
+.speed-cheat:active:not(:disabled) { transform: scale(0.98); }
+.speed-cheat:disabled { opacity: 0.5; cursor: not-allowed; }
+.speed-cheat-badge { font-family: var(--mono); font-size: 10px; color: var(--energy); font-weight: 600; letter-spacing: 0.05em; }
+.speed-cheat-text { font-family: var(--mono); font-size: 15px; font-weight: 700; color: #fff; margin-top: 2px; }
+.speed-cheat-state { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--energy); }
+
 /* Toast */
 .toast {
   position: fixed; bottom: 2rem; left: 50%;

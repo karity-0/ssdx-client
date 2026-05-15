@@ -93,6 +93,25 @@ function updateProfileUI() {
   document.getElementById("statEnergy").textContent   = currentUser.energy.toLocaleString();
   document.getElementById("statGem").textContent      = currentUser.gem.toLocaleString();
   document.getElementById("statGold").textContent     = currentUser.gold.toLocaleString();
+  updateCheatUI();
+}
+
+function setCheatButtonsDisabled(disabled) {
+  document.querySelectorAll(".cheat-btn").forEach(b => b.disabled = disabled);
+  if (!disabled) updateCheatUI();
+}
+
+function updateCheatUI() {
+  if (!currentUser) return;
+
+  const speedBtn = document.getElementById("speedPackageBtn");
+  const speedText = document.getElementById("speedPackageText");
+  const speedState = document.getElementById("speedPackageState");
+  const enabled = Boolean(currentUser.speed_package);
+
+  speedBtn.disabled = enabled;
+  speedText.textContent = enabled ? "배속 활성화됨" : "배속 활성화";
+  speedState.textContent = enabled ? "ON" : "OFF";
 }
 
 // 접속
@@ -129,7 +148,7 @@ async function handleConnect() {
 // 구매
 async function purchase(amount) {
   if (!currentUser) return;
-  document.querySelectorAll(".cheat-btn").forEach(b => b.disabled = true);
+  setCheatButtonsDisabled(true);
   showMsg("cheatMsg", "", "");
 
   try {
@@ -140,7 +159,24 @@ async function purchase(amount) {
   } catch (e) {
     showMsg("cheatMsg", e.message, "error");
   } finally {
-    document.querySelectorAll(".cheat-btn").forEach(b => b.disabled = false);
+    setCheatButtonsDisabled(false);
+  }
+}
+
+async function activateSpeedPackage() {
+  if (!currentUser || currentUser.speed_package) return;
+  setCheatButtonsDisabled(true);
+  showMsg("cheatMsg", "", "");
+
+  try {
+    const res = await socketRequest("activate_speed_package", { speed_package: true });
+    currentUser.speed_package = res?.speed_package ?? true;
+    updateProfileUI();
+    showToast("배속 활성화 완료!");
+  } catch (e) {
+    showMsg("cheatMsg", e.message, "error");
+  } finally {
+    setCheatButtonsDisabled(false);
   }
 }
 

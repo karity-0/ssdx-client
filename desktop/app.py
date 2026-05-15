@@ -86,7 +86,7 @@ def main() -> None:
         APP_TITLE,
         html=html,
         width=730,
-        height=500,
+        height=550,
         min_size=(360, 360),
         resizable=True,
     )
