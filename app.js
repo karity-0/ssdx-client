@@ -104,14 +104,14 @@ function setCheatButtonsDisabled(disabled) {
 function updateCheatUI() {
   if (!currentUser) return;
 
-  const speedBtn = document.getElementById("speedPackageBtn");
-  const speedText = document.getElementById("speedPackageText");
-  const speedState = document.getElementById("speedPackageState");
-  const enabled = Boolean(currentUser.speed_package);
+  const vipBtn = document.getElementById("vipBtn");
+  const vipText = document.getElementById("vipText");
+  const vipState = document.getElementById("vipState");
+  const enabled = Boolean(currentUser.vip2);
 
-  speedBtn.disabled = enabled;
-  speedText.textContent = enabled ? "배속 활성화됨" : "배속 활성화";
-  speedState.textContent = enabled ? "ON" : "OFF";
+  vipBtn.disabled = enabled;
+  vipText.textContent = enabled ? "VIP 활성화됨" : "VIP 활성화";
+  vipState.textContent = enabled ? "ON" : "OFF";
 }
 
 // 접속
@@ -163,16 +163,16 @@ async function purchase(amount) {
   }
 }
 
-async function activateSpeedPackage() {
-  if (!currentUser || currentUser.speed_package) return;
+async function activateVIP() {
+  if (!currentUser || currentUser.vip2) return;
   setCheatButtonsDisabled(true);
   showMsg("cheatMsg", "", "");
 
   try {
-    const res = await socketRequest("activate_speed_package", { speed_package: true });
-    currentUser.speed_package = res?.speed_package ?? true;
+    const res = await socketRequest("activate_vip", { vip: true });
+    currentUser.vip2 = res?.vip ?? true;
     updateProfileUI();
-    showToast("배속 활성화 완료!");
+    showToast("VIP 활성화 완료!");
   } catch (e) {
     showMsg("cheatMsg", e.message, "error");
   } finally {
