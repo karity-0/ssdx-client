@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ssdx client</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-icon">🎮</div>
+    <div class="header-title">ssdx client</div>
+    <div class="header-right">
+      <div class="status-dot" id="statusDot"></div>
+      <span class="status-text" id="statusText">오프라인</span>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- Login Panel -->
+    <div class="panel" id="loginPanel">
+      <div class="panel-header">⬡ 서버 접속</div>
+      <div class="login-body">
+        <div class="input-label">아이디</div>
+        <div class="input-row">
+          <input type="text" id="uidInput" placeholder="유저 아이디 입력..." autocomplete="off" />
+          <button class="btn btn-primary" id="connectBtn" onclick="handleConnect()">접속</button>
+        </div>
+        <div class="msg" id="loginMsg"></div>
+      </div>
+    </div>
+
+    <!-- Main Area (hidden until logged in) -->
+    <div id="mainArea" style="display:none; flex-direction:column; gap:1.4rem;">
+
+      <div class="panel">
+        <div class="tab-row">
+          <button class="tab-btn active" onclick="switchTab('profile')">👤 프로필</button>
+          <button class="tab-btn" onclick="switchTab('cheat')">⚡ 치트</button>
+        </div>
+
+        <!-- Profile Tab -->
+        <div class="tab-content active" id="tab-profile">
+          <div class="profile-body">
+            <div class="profile-level" id="profileLevel">Lv.1</div>
+            <div class="profile-name"  id="profileName">—</div>
+            <div class="uid-badge"     id="profileUid">uid: —</div>
+            <div class="profile-stats">
+              <div class="stat">
+                <div class="stat-label">⚡ 에너지</div>
+                <div class="stat-val energy" id="statEnergy">—</div>
+              </div>
+              <div class="stat">
+                <div class="stat-label">💎 보석</div>
+                <div class="stat-val gem" id="statGem">—</div>
+              </div>
+              <div class="stat">
+                <div class="stat-label">💰 골드</div>
+                <div class="stat-val gold" id="statGold">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cheat Tab -->
+        <div class="tab-content" id="tab-cheat">
+          <div class="shop-body">
+            <div class="section-label">보석 상점 — Free</div>
+            <div class="gem-row">
+              <button class="gem-card cheat-btn" onclick="purchase(500)">
+                <span class="gem-card-icon">💎</span>
+                <span class="gem-card-amt">+500</span>
+              </button>
+              <button class="gem-card cheat-btn" onclick="purchase(1300)">
+                <span class="gem-card-icon">💎</span>
+                <span class="gem-card-amt">+1,300</span>
+              </button>
+              <button class="gem-card cheat-btn" onclick="purchase(5000)">
+                <span class="gem-card-icon">💎</span>
+                <span class="gem-card-amt">+5,000</span>
+              </button>
+            </div>
+            <button class="gem-best cheat-btn" onclick="purchase(18000)">
+              <div>
+                <div class="gem-best-badge">🔥 BEST DEAL</div>
+                <div class="gem-best-amt">💎 +18,000</div>
+              </div>
+              <div class="gem-best-arrow">→</div>
+            </button>
+            <div class="msg" id="cheatMsg"></div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-outline" onclick="disconnect()" style="font-size:11px; padding:0.55rem;">
+        접속 해제
+      </button>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /app -->
+
+<div class="toast" id="toast"></div>
+
+</body>
+</html>
